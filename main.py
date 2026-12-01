@@ -1,43 +1,34 @@
+
 import random
 
-''' 1 for snake 
-    -1 for water 
-     0 for gun '''
+'''
+1 for Snake
+-1 for Water
+0 for Gun
+'''
 
-computer = random.choice([1,-1,0])
+computer = random.choice([1, -1, 0])
 
-youstr = input("entre your choice from w , s and g ")
-youdict = {"s":1 , "w":-1, "g":0}
-you = youdict[youstr]
-reversedict = {1:"Snake",-1:"Water",0:"Gun"}
+youstr = input("Enter your choice (w, s, g): ").lower()
 
-print(f"you choose {reversedict[you]} \n computer choose {reversedict[computer]}")
+youdict = {"s": 1, "w": -1, "g": 0}
 
+if youstr not in youdict:
+    print("Invalid choice! Please enter w, s, or g.")
 
-if(computer == you):
-    print("it is a draw !")
-    
-    
 else:
+    you = youdict[youstr]
 
-  if(computer == 1 and you == -1):
-     print("you lose !")
+    reversedict = {1: "Snake", -1: "Water", 0: "Gun"}
 
-  elif(computer == 1 and you == 0):
-     print("you win !")
+    print(f"\nYou chose: {reversedict[you]}")
+    print(f"Computer chose: {reversedict[computer]}")
 
-  elif(computer == -1 and you == 1):
-     print("you win!")
+    if computer == you:
+        print("It's a Draw!")
 
-  elif(computer == -1 and you == 0):
-     print("you lose!")
+    elif (computer - you) in [-1, 2]:
+        print("You Lose!")
 
-  elif(computer == 0 and you == -1):
-     print("you win!")
-
-  elif(computer == 0 and you == 1):
-     print("you lose!")
-
-  else:
-     print("something went wrong !")
-     
+    else:
+        print("You Win!")
