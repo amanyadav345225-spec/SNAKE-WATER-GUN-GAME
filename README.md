@@ -24,8 +24,9 @@ Snake-Water-Gun/
 │
 ├── main.py
 ├── README.md
-├── requirements.txt
-└── .gitignore
+├── short_main.py
+
+
 ```
 
 ## ▶️ How to Run
